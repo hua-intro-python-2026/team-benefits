@@ -1,16 +1,20 @@
+from app.rules import MIN_DISABILITY_PERCENT      # από to 67 και πάνω -> * 1.2
 
 FIRST_CHILD  = 250.00 # ποσό που δικαιούται το 1ο παιδί
 SECOND_CHILD = 150.00 # ποσό που δικαιούται το 2ο παιδί
-NEXT_CHILD   = 50.00 # ποσό που δικαιούται το 3ο + παιδί
+NEXT_CHILD   = 50.00 # ποσό που δικαιούται το 3ο και κάθε επόμενο παιδί
 # Προσαύξηση λόγω αναπηρίας τέκνου - UC 11
+
 DISABILITY_MEDIUM_PERCENT = 50   # από to 50 και πάνω -> * 1.1
-from app.rules import MIN_DISABILITY_PERCENT      # από to 67 και πάνω -> * 1.2
+
 
 NO_DISABILITY_MULTIPLIER = 1.0       # κάτω από 50%
 MEDIUM_DISABILITY_MULTIPLIER = 1.1   # από 50 έως κάτω από 67%
 HIGH_DISABILITY_MULTIPLIER = 1.2     # από 67 έως και 100%
 
 PARENT_DISABILITY_INCREASE = 4000.00   # αύξηση ορίων όταν ο γονέας έχει αναπηρία 67%+
+
+MAX_PERCENT = 100
 
 def base_amount(child_order):
     """Επιστρέφει το βασικό μηνιαίο ποσό επιδόματος για ένα παιδί, ανάλογα με τη σειρά γεννησης του.
@@ -19,15 +23,15 @@ def base_amount(child_order):
 
     Ποσά:
     - 1ο παιδί: 250€
-    - 2ο παιδί: 100€
+    - 2ο παιδί: 150€
     - 3ο και κάθε επόμενο: 50€
 
     [δέχεται     -> ακέραιο αριθμό] 
     [δεν δέχεται -> αρνητικο, δεκαδικό αριθμό, 0, str] -> βγάζει σφάλμα ValueError
     [Επιστρέφει  -> float με 2 δεκαδικά αριθμό]
     """
-    if not isinstance(child_order, int): # check int
-        raise ValueError("Ο αριθμός των παιδιών θα πρέπει να είναι ακέραιος αριθμός")
+    if not isinstance(child_order, int) or isinstance(child_order, bool): # check int
+         raise ValueError("Ο αριθμός των παιδιών θα πρέπει να είναι ακέραιος αριθμός")
     
     if child_order < 1: 
         raise ValueError("Ο αριθμός των παιδιών δεν μπορεί να είναι μηδέν ή αρνητικός αριθμός")
@@ -58,13 +62,13 @@ def disability_bonus(amount,disability_percent):
      [Επιστρέφει  -> float με 2 δεκαδικά αριθμό]
     """
     # έλεγχος amount να ειναι int & float
-    if not isinstance(amount, (int,float)) or amount <= 0:
-        raise ValueError("Απαιτείται η καταχώρηση ακέραιου ή δεκαδικού αριθμού γι αυτήν τιμή")
+    if not isinstance(amount, (int,float)) or isinstance(amount, bool) or amount <= 0:
+         raise ValueError("Απαιτείται η καταχώρηση ακέραιου ή δεκαδικού αριθμού γι αυτήν τιμή")
 
-    # έλεγχος να είναι αριθμός int & float και από 0 έως 100
-    if not isinstance(disability_percent, int) or disability_percent < 0 or disability_percent > 100:
+    # έλεγχος να είναι αριθμός int και από 0 έως 100
+    if not isinstance(disability_percent, int) or isinstance(disability_percent, bool) or disability_percent < 0 or disability_percent > 100:
         raise ValueError("Απαιτείται η καταχώρηση ακέραιου αριθμού γι αυτήν τιμή μεταξύ 0-100")
-
+ 
     # ποσοστό αναπηρίας επί βαθμού προσαύξησης 
     if disability_percent < DISABILITY_MEDIUM_PERCENT:
         amount_with_disability_bonus = amount * NO_DISABILITY_MULTIPLIER
@@ -92,10 +96,10 @@ def parent_disability_increase(parent_disability_percent):
     [επιστρέφει  -> float  σε 2 δεκαδικά]
     """
     # έλεγχος ο αριθμός να είναι μεταξύ του 0 έως 100
-    if not isinstance(parent_disability_percent, int) or parent_disability_percent < 0 or parent_disability_percent > 100:
-        raise ValueError("Απαιτείται η καταχώρηση ακέραιου αριθμού γι αυτήν τιμή μεταξύ 0-100")
+    if not isinstance(parent_disability_percent, int) or isinstance(parent_disability_percent, bool) or parent_disability_percent < 0 or parent_disability_percent > 100:
+         raise ValueError("Απαιτείται η καταχώρηση ακέραιου αριθμού γι αυτήν τιμή μεταξύ 0-100")
 
-    # 
+    
     if parent_disability_percent >= MIN_DISABILITY_PERCENT:
         return PARENT_DISABILITY_INCREASE 
     return 0.0
