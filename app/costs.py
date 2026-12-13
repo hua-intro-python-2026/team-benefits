@@ -66,7 +66,7 @@ def disability_bonus(amount,disability_percent):
          raise ValueError("Απαιτείται η καταχώρηση ακέραιου ή δεκαδικού αριθμού γι αυτήν τιμή")
 
     # έλεγχος να είναι αριθμός int και από 0 έως 100
-    if not isinstance(disability_percent, int) or isinstance(disability_percent, bool) or disability_percent < 0 or disability_percent > 100:
+    if not isinstance(disability_percent, int) or isinstance(disability_percent, bool) or disability_percent < 0 or disability_percent > MAX_PERCENT:
         raise ValueError("Απαιτείται η καταχώρηση ακέραιου αριθμού γι αυτήν τιμή μεταξύ 0-100")
  
     # ποσοστό αναπηρίας επί βαθμού προσαύξησης 
@@ -96,7 +96,7 @@ def parent_disability_increase(parent_disability_percent):
     [επιστρέφει  -> float  σε 2 δεκαδικά]
     """
     # έλεγχος ο αριθμός να είναι μεταξύ του 0 έως 100
-    if not isinstance(parent_disability_percent, int) or isinstance(parent_disability_percent, bool) or parent_disability_percent < 0 or parent_disability_percent > 100:
+    if not isinstance(parent_disability_percent, int) or isinstance(parent_disability_percent, bool) or parent_disability_percent < 0 or parent_disability_percent > MAX_PERCENT:
          raise ValueError("Απαιτείται η καταχώρηση ακέραιου αριθμού γι αυτήν τιμή μεταξύ 0-100")
 
     
