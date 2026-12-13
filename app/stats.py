@@ -24,7 +24,17 @@ def monthly_total(applications):
     [επιστρέφει  -> float με 2 δεκαδικά, 
        ή         -> 0.0 αν δεν υπάρχει καμία approved αίτηση]
     """
-    ...
+    total = 0.0
+
+    for application in applications:           
+        if application["status"] == "approved":  # μετράνε μόνο οι approved αιτήσεις
+            for child in range(1, application["number_of_children"] +1):  # το child δηλώνει κάθε φορα τη σειρά του παιδιού π.χ 1ο, 2ο, 3ο κλπ . Επίσης επειδή η range μετράει μέχρι n-1, πρόσθετουμε το +1 για να φτάνει μέχρι και τον τελευταίο αριθμό 
+                total += base_amount(child) # χρησιμοποιούμε τη base_amount (από το costs.py) επειδή κάθε σειρά παιδιού έχει διαφορετικό ποσό. Επομένως, για κάθε παιδί προσθέτουμε στο total το αντίστοιχο ποσό, ανάλογα με τη σειρά του 
+    return round(total, 2) # επιστρέφει το σύνολο με 2 δεκαδικά
+
+
+
+
 
 
 
