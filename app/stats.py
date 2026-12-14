@@ -1,5 +1,6 @@
 from app.costs import base_amount
-
+from app.filters import applications_with_status
+from app.rules import APPROVED
 
 def monthly_total(applications):
     """
@@ -26,10 +27,9 @@ def monthly_total(applications):
     """
     total = 0.0
 
-    for application in applications:           
-        if application["status"] == "approved":  # μετράνε μόνο οι approved αιτήσεις
-            for child in range(1, application["number_of_children"] +1):  # το child δηλώνει κάθε φορα τη σειρά του παιδιού π.χ 1ο, 2ο, 3ο κλπ . Επίσης επειδή η range μετράει μέχρι n-1, πρόσθετουμε το +1 για να φτάνει μέχρι και τον τελευταίο αριθμό 
-                total += base_amount(child) # χρησιμοποιούμε τη base_amount (από το costs.py) επειδή κάθε σειρά παιδιού έχει διαφορετικό ποσό. Επομένως, για κάθε παιδί προσθέτουμε στο total το αντίστοιχο ποσό, ανάλογα με τη σειρά του 
+    for application in applications_with_status(applications, APPROVED):  # μόνο οι approved αιτήσεις (από το filters.py)    
+        for child in range(1, application["number_of_children"] +1):  # το child δηλώνει κάθε φορα τη σειρά του παιδιού π.χ 1ο, 2ο, 3ο κλπ . Επίσης επειδή η range μετράει μέχρι n-1, πρόσθετουμε το +1 για να φτάνει μέχρι και τον τελευταίο αριθμό 
+            total += base_amount(child) # χρησιμοποιούμε τη base_amount (από το costs.py) επειδή κάθε σειρά παιδιού έχει διαφορετικό ποσό. Επομένως, για κάθε παιδί προσθέτουμε στο total το αντίστοιχο ποσό, ανάλογα με τη σειρά του 
     return round(total, 2) # επιστρέφει το σύνολο με 2 δεκαδικά
 
 
