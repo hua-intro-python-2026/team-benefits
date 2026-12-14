@@ -1,4 +1,5 @@
 from app.rules import MIN_DISABILITY_PERCENT      # από to 67 και πάνω -> * 1.2
+from decimal import Decimal, ROUND_HALF_UP  # για να έχουμε ακριβής στρογγυλοποίηση 
 
 FIRST_CHILD  = 250.00 # ποσό που δικαιούται το 1ο παιδί
 SECOND_CHILD = 150.00 # ποσό που δικαιούται το 2ο παιδί
@@ -77,7 +78,9 @@ def disability_bonus(amount,disability_percent):
     else:
         amount_with_disability_bonus = amount * HIGH_DISABILITY_MULTIPLIER
 
-    return round(amount_with_disability_bonus, 2)
+    full_number = Decimal(str(amount_with_disability_bonus))                  # μετατρέπει τον αριθμό σε str ώστε να διαβάζει σωστά όλα τα ψηφία του 
+    round_2 = full_number.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)   # στρογγυλοποιεί διατηρώντας 2 δεκαδικά (το 5 στρογγ. προς τα πάνω)
+    return float(round_2) # επιστέφει float
 
 
 

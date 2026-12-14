@@ -38,6 +38,9 @@ def test_disability_bonus_67_to_100():
 def test_disability_bonus_rounds_to_two_decimals():
     assert disability_bonus(33.33, 50) == 36.66   # 36.663 -> 36.66
 
+def test_disability_bonus_rounds_half_up():
+    assert disability_bonus(1.15, 50) == 1.27   # 1.265 -> 1.27
+
 @pytest.mark.parametrize("value", [0, -100, "100", True])
 def test_disability_bonus_invalid_amount(value):
     with pytest.raises(ValueError):
@@ -58,7 +61,7 @@ def test_parent_disability_67_and_above():
     assert parent_disability_increase(67) == 4000.00
     assert parent_disability_increase(100) == 4000.00
 
-@pytest.mark.parametrize("value", [-1, 101, 67.0, True])
+@pytest.mark.parametrize("value", [-1, 101, 67.0, True]) # Δεχόμαστε μόνο int, οπότε και το 67.0 (float) θεωρείται λάθος
 def test_parent_disability_invalid(value):
     with pytest.raises(ValueError):
         parent_disability_increase(value)
