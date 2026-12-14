@@ -5,6 +5,7 @@ APPS = [
     {"applicant": "maria",  "number_of_children": 2, "status": "approved"},
     {"applicant": "nikos",  "number_of_children": 1, "status": "pending"},
     {"applicant": "eleni",  "number_of_children": 3, "status": "approved"},
+    {"applicant": "manolis",  "number_of_children": 2, "status": "rejected"},
 ]
 
 def test_two_approved_in_order():
@@ -24,4 +25,4 @@ def test_returns_new_list():
     # Η συνάρτηση φτιάχνει νέα λίστα και δεν αλλάζει την αρχική
     result = applications_with_status(APPS, "pending")
     assert result is not APPS
-    assert len(APPS) == 3
+    assert len(APPS) == 4
