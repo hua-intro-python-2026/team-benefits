@@ -18,8 +18,7 @@ APPS = [
 ]
 
 # προσθέτει όλα τα ποσά, στην ουσία όμως αθροίζονται μόνο οι approved, οι rejected και οι pending πρέπει να ειανι == 0.0
-def test_monthly_total_approved():
-    assert monthly_total(APPS) == 4 * FIRST_CHILD + 3 * SECOND_CHILD + 4 * NEXT_CHILD
+def test_monthly_total_only_approved():
     """
     πρέπει να βγεί 1650
     | Christina -> 250 €
@@ -29,10 +28,11 @@ def test_monthly_total_approved():
     | Manos -> 0.0€
     | Nikos -> 0.0 €
     """
+    assert monthly_total(APPS) == 4 * FIRST_CHILD + 3 * SECOND_CHILD + 4 * NEXT_CHILD
 
 
 # ελέγχει ότι όταν προστίθενται οι rejected και pending πρέπει να ισούται με 0.0
-def test_monthly_total_rejected():
+def test_monthly_total_pending_and_rejected():
     assert monthly_total(APPS[4:6]) == 0.0
 
 
