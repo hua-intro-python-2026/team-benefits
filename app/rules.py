@@ -5,6 +5,11 @@ from datetime import date
 LARGE_FAMILY_INCREASE_PER_CHILD = 3000.00 # προσαύξηση ορίου εισοδήματος ανα παιδι (μετράει απο το 3ο και πάνω) -> def large_family_increase(eligible_children)
 VALID_INCOME_FACTORS = (1.0, 0.8, 0.5, 0.0) # επιτρεπόμενοι συντελεστές εισοδήματος -> χρησιμοποιήθηκε: def passes_income_check(final_factor) + def apply_medical_exception(factor, medical_exception)
 
+# status μιας αίτησης 
+APPROVED = "approved"
+PENDING = "pending"
+REJECTED = "rejected"
+
 # χρησιμοποιήθηκε -> def income_factor(family_type, annual_income, limit_increase):
 SINGLE_LIMIT_FULL = 17000.00 # εισ. οριο μονογονεικής οικογένειας (Χ 1)
 SINGLE_LIMIT_08   = 20000.00  # εισ. οριο μονογονεικής οικογένειας (Χ 0.8)
