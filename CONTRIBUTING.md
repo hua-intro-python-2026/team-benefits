@@ -36,6 +36,7 @@ Rotate the role every week, in the order the members are listed in the README.
 
 - **Weeks 1–2:** no AI tools for code in this repository.
 - **Week 3:** AI as a tutor only. It may explain an error, a line or a concept, or point at a problem; it may not write or complete code. Copilot's inline suggestions are off in this repository (`.vscode/settings.json`); Copilot Chat stays on.
-- **Weeks 4–6:** AI may write code, but only against tests you wrote and committed first.
+- **Week 4:** AI as a tutor only in this repository, as in week 3. (In the week 4 lab it writes code only in Part B, in the notebook.)
+- **Weeks 5–6:** AI may write code, but only against tests you wrote and committed first.
 - **From week 3, every pull request includes the AI log** from the template (or *No AI used*).
 - **Always:** if you cannot explain a line you committed, it is not yours yet. The final oral exam asks you to explain and change your own commits.
