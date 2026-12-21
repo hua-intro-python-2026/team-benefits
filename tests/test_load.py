@@ -48,3 +48,29 @@ def test_load_records_not_int_annual_income(tmp_path):
     assert load_records(data) == [  # καταγράφεται μόνο η eleni
         {"applicant": "eleni", "number_of_children": 3, "annual_income": 15000, "status": "pending"},
     ]
+
+def test_load_records_missing_column(tmp_path):
+    """
+    γραμμή με λιγότερες στήλες (maria,2) -> παραλείπεται
+    το DictReader βάζει None στα πεδία που λείπουν και το int(None) εμφανίζει TypeError
+    """
+    data = tmp_path / "records.csv"
+    data.write_text(HEADER + "maria,2\neleni,3,15000,pending\n", encoding="utf-8")  # η maria δεν έχει εισόδημα και status
+    assert load_records(data) == [  # καταγράφεται μόνο η eleni
+        {"applicant": "eleni", "number_of_children": 3, "annual_income": 15000, "status": "pending"},
+    ]
+
+
+def test_load_records_negative_numbers(tmp_path):
+    # αρνητικά παιδιά ή αρνητικό εισόδημα -> η γραμμή παραλείπεται
+    data = tmp_path / "records.csv"
+    data.write_text(
+        HEADER
+        + "eleni,-1,15000,pending\n"   # αρνητικά παιδιά
+        + "maria,2,-500,approved\n"   # αρνητικό εισόδημα
+        + "nikos,1,32000,rejected\n",  # σωστή γραμμή
+        encoding="utf-8",
+    )
+    assert load_records(data) == [  # καταγράφεται μόνο ο nikos
+        {"applicant": "nikos", "number_of_children": 1, "annual_income": 32000, "status": "rejected"},
+    ]
