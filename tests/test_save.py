@@ -70,3 +70,38 @@ def test_second_save_replaces_old_content(tmp_path):
         "στο τέλος. Οι παλιές αιτήσεις (maria, nikos) δεν έπρεπε να υπάρχουν πια.\n"
         f"Περιμέναμε:\n{expected}\nΒρέθηκε:\n{content}"
     )
+
+def test_extra_field(tmp_path):
+    data = tmp_path / "records.csv"
+    records = [
+        {"applicant": "maria", "number_of_children": 2, "annual_income": 18000, "status": "approved", "age": 40},
+    ]
+
+    try:
+        result = save_records(records, data)
+    except ValueError:
+        return  # το "age" δεν είναι στα fieldnames -> ValueError
+
+    assert False, (
+        f"Δόθηκε αίτηση με έξτρα πεδίο (age), αλλά η save_records επέστρεψε {result!r} αντί να την απορρίψει με ValueError."
+    )
+
+
+def test_missing_field(tmp_path):
+    data = tmp_path / "records.csv"
+    records = [
+        {"applicant": "maria", "number_of_children": 2, "annual_income": 18000},
+    ]
+    expected = HEADER + "maria,2,18000,\n"  # το status λείπει -> μένει κενό μετά το τελευταίο κόμμα
+
+    result = save_records(records, data)
+    content = data.read_text(encoding="utf-8")
+
+    assert result == 1, (
+        f"Δόθηκε 1 αίτηση χωρίς status, αλλά η save_records επέστρεψε {result!r} αντί για 1."
+    )
+
+    assert content == expected, (
+        "Δόθηκε αίτηση χωρίς status, οπότε η 4η στήλη έπρεπε να μείνει κενή μετά το τελευταίο κόμμα.\n"
+        f"Περιμέναμε:\n{expected}\nΒρέθηκε:\n{content}"
+    )
