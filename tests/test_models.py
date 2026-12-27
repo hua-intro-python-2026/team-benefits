@@ -36,6 +36,8 @@ def test_invalid_values_are_rejected():  # κάθε λάθος τιμή βγάζ
     with pytest.raises(ValueError):
         Application("maria", -1, 18000, "approved")  # αρνητικά παιδιά
     with pytest.raises(ValueError):
+        Application("maria", 2.5, 18000, "approved")  # δεκαδικά παιδιά
+    with pytest.raises(ValueError):
         Application("", 2, 18000, "approved")      # κενό όνομα
     with pytest.raises(ValueError):
         Application("maria", 2, 18000, "done")     # άγνωστη κατάσταση
