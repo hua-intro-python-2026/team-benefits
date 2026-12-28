@@ -41,3 +41,6 @@ def test_invalid_values_are_rejected():  # κάθε λάθος τιμή βγάζ
         Application("", 2, 18000, "approved")      # κενό όνομα
     with pytest.raises(ValueError):
         Application("maria", 2, 18000, "done")     # άγνωστη κατάσταση
+def test_repr_shows_the_values():  # το κείμενο δείχνει τα στοιχεία της αίτησης
+    application = Application("maria", 2, 18000, "approved")
+    assert repr(application) == "Application('maria', 2, 18000, 'approved')"
