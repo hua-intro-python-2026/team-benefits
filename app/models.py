@@ -52,6 +52,13 @@ class Application:
         self.annual_income = annual_income
         self.status = status
 
+    def __repr__(self):  
+        """Επιστρέφει την αίτηση ως κείμενο, για να διαβάζεται εύκολα."""  
+        return (  
+            f"Application({self.applicant!r}, {self.number_of_children}, "  
+            f"{self.annual_income}, {self.status!r})"  
+        )
+    
     def monthly_amount(self):
         """Επιστρέφει το μηνιαίο ποσό της αίτησης (float). Αν δεν είναι approved, επιστρέφει 0.0."""
         if self.status != APPROVED:
